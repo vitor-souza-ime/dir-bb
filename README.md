@@ -4,6 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 ![Version](https://img.shields.io/badge/Scientific%20version-0-147d73)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Webots](https://img.shields.io/badge/Simulation-Webots-597a9b)
 ![Research](https://img.shields.io/badge/Research-Manuscript-lightgrey)
 
@@ -261,4 +262,4 @@ Run RUN_TESTS.cmd on Windows or python -m unittest discover -s tests -v in an ac
 
 If using this research software, refer to the [project repository](https://github.com/vitor-souza-ime/dir-bb) and the manuscript title above. [CITATION.cff](CITATION.cff) contains provisional citation metadata; final author metadata and any DOI should be confirmed before claiming a formal citation.
 
-The software license has not yet been established by the rights holder. Third-party datasets retain their original rights. The presence of reference archives or raw data in the public repository does not establish permission to redistribute them. Verify permissions before further distribution.
+The original DIR-BB source code and its associated original software documentation are released under the [MIT License](LICENSE), copyright (c) 2026 Vitor Amadeu Souza. This grant does not extend to third-party datasets, third-party software or materials, or copies of third-party observations contained in reference or result archives. Such material remains subject to its original rights holders' applicable terms. Public availability and recorded checksums do not establish permission to redistribute it. Consult the dataset provenance and original sources before reuse or redistribution.
