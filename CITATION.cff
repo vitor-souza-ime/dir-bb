@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the DIR-BB research software. Replace provisional author metadata before public release."
+title: "DIR-BB: A Joint Directional Bounding Algorithm for Certified Robust LiDAR Feature Selection in Mobile Robot Localization"
+type: software
+version: "0"
+authors:
+  - name: "DIR-BB project contributors"
