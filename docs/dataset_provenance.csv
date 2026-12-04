@@ -1,0 +1,4 @@
+dataset,filename,credit,source_url,sha256,usable_front_scans,bytes
+intel_lab,intel.clf,Dirk Haehnel,https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/intel.clf,8db0ad6231b48bad4118e6a2dc78e83213b2c306be3b4ed80a90969891abfe7b,13631,16433447
+freiburg_079,fr079.clf,Cyrill Stachniss,https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/fr079.clf,d7ef6348cf29c2b71702f3a3ac779cb19a28184e11a031ee4150ec3b5f4696e6,4934,10293242
+aces3_austin,aces.clf.txt,Patrick Beeson,https://raw.githubusercontent.com/atiwari1704/AGV-TASK/main/TASK_5/aces.clf.txt,1b6a069ebbfe261f2bae8bfe1ee91426932d2b964e8c2c0927b15663a4297390,7374,8162333
