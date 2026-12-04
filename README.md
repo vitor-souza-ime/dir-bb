@@ -203,7 +203,7 @@ python final_benchmark.py --download-only
 python final_benchmark.py --offline
 ```
 
-The reported experiments used Windows 10, Python 3.11.0, NumPy 2.3.5 and SciPy 1.17.0. Common BLAS thread settings were one. Processor model and RAM were not recorded in the experiment manifest. Cross-platform commands are provided for reproduction, not a claim of identical timing.
+The final experiments were conducted on a 64-bit Windows 10 desktop with an Intel Core i5-3570 processor (3.40 GHz), 16 GB of DDR3 RAM and integrated Intel HD Graphics. Optimization was CPU-based, without GPU acceleration. The software environment comprised 64-bit Python 3.11.0, NumPy 2.3.5, SciPy 1.17.0 and PySCIPOpt 6.3.0 for the conic supplement. Common BLAS thread settings were set to one. The hardware specifications were subsequently supplied by the author and are reported in Section 5.5 of the manuscript. Cross-platform commands are provided for reproduction, not a claim of identical timing.
 
 ## Dataset provenance
 
@@ -213,7 +213,7 @@ The reported experiments used Windows 10, Python 3.11.0, NumPy 2.3.5 and SciPy 1
 | Freiburg 079 | Cyrill Stachniss | 4,934 |
 | ACES3 Austin | Patrick Beeson | 7,374 |
 
-See the [StachnissLab dataset catalogue](https://www.ipb.uni-bonn.de/datasets/) and [real-data protocol](docs/REAL_DATA_PROTOCOL.md). The reported experiment used third-party mirrors; source URLs, SHA-256 values, scan indices and the ACES3 Git blob identifier are in the provenance manifest. These establish file identity, not publisher-signed provenance or redistribution permission.
+See the [StachnissLab dataset catalogue](https://www.ipb.uni-bonn.de/datasets/) and [real-data protocol](docs/REAL_DATA_PROTOCOL.md). The reported experiment used third-party mirrors; source URLs, SHA-256 values, scan indices and the ACES3 Git blob identifier are in the provenance manifest. The third-party LiDAR logs remain subject to the rights and applicable terms of their original rights holders. The repository provides acquisition and processing scripts, source URLs and recorded SHA-256 checksums to support reproducibility. These checksums establish the identity of the files used, not publisher-signed provenance or redistribution permission. Any software license granted for DIR-BB does not extend to third-party logs or other third-party material.
 
 The acquisition module tries alternative sources. If all ACES3 sources fail, manually place a supported file in data/real/:
 
