@@ -1,0 +1,9 @@
+# Local validation report — downloader repair
+
+The scientific DIR-BB version remains 0. The solver files and all six bundled simulation recordings/fixtures are byte-for-byte unchanged from the previous package. The researcher successfully ran the previous 20 tests on Windows/Python 3.11; the initial Freiburg download then failed with WinError 10061 (connection refused). The repair is confined to data acquisition, preflight, tests and documentation.
+
+The revised package passed 25 automated tests in the local Linux/Python 3.13 environment with the pinned NumPy, SciPy and Matplotlib versions. The downloader tests include actual HTTP transport over loopback, refusal/404 fallback, HTML rejection, checksum mismatch, gzip truncation, uncompressed CARMEN, offline reuse and complete source failure. A separate integration run with three explicitly synthetic fixtures (180, 361 and 360 beams; FLASER and ROBOTLASER1) exercised 24 cases and 96 solver runs across all four nominal sizes and both budgets. All 96 feasible solutions were audited. These are software checks, not results from real sensors.
+
+The actual external preflight tried all seven source entries and stopped with exit code 2 without starting the solvers, because this environment could not resolve the external domains. See `NETWORK_PREFLIGHT.txt`. The public MIT catalog records and third-party GitHub file listings were checked; live binary downloads, real scan parsing and the full Windows run of the revised launcher are **not validated here**. No real-data results or Q1 acceptance claims are made. The user's previous Windows test success applies only to the prior package.
+
+Raw third-party data is not redistributed. Review exact source provenance and data rights before publication. The GitHub CI workflow remains unexecuted here. See the real-data protocol for the manual fallback and the limitations of the Intel mirror.

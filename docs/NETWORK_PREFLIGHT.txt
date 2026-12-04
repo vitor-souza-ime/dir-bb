@@ -1,0 +1,31 @@
+Checking raw dataset: mit_csail
+Trying mit_csail: MIT archive: https://dspace.mit.edu/bitstreams/16bd6d2c-f8b9-419c-9274-2eb254b6ca1e/download
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+Trying mit_csail: original Freiburg server: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/csail/csail-oldcarmen.log.gz
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+No valid data for mit_csail. Save one listed file in /tmp/dirbb_external_preflight and use --offline.
+  mit-csail-3rd-floor-2005-12-17-run4.flaser.log.gz: https://dspace.mit.edu/bitstreams/16bd6d2c-f8b9-419c-9274-2eb254b6ca1e/download
+  csail-oldcarmen.log.gz: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/csail/csail-oldcarmen.log.gz
+Errors: MIT archive: <urlopen error [Errno -3] Temporary failure in name resolution>; original Freiburg server: <urlopen error [Errno -3] Temporary failure in name resolution>
+Checking raw dataset: intel_lab
+Trying intel_lab: third-party CARMEN mirror: https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/intel.clf
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+Trying intel_lab: original Freiburg server: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/intel-lab/intel.log.gz
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+No valid data for intel_lab. Save one listed file in /tmp/dirbb_external_preflight and use --offline.
+  intel.clf: https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/intel.clf
+  intel.log.gz: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/intel-lab/intel.log.gz
+Errors: third-party CARMEN mirror: <urlopen error [Errno -3] Temporary failure in name resolution>; original Freiburg server: <urlopen error [Errno -3] Temporary failure in name resolution>
+Checking raw dataset: freiburg_079
+Trying freiburg_079: MIT archive: https://dspace.mit.edu/bitstreams/00c362cb-47de-4d02-ae06-3814c038c1ea/download
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+Trying freiburg_079: third-party CARMEN mirror: https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/fr079.clf
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+Trying freiburg_079: original Freiburg server: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/fr079/fr079-complete.log.gz
+Source failed: <urlopen error [Errno -3] Temporary failure in name resolution>
+No valid data for freiburg_079. Save one listed file in /tmp/dirbb_external_preflight and use --offline.
+  fr079.log.gz: https://dspace.mit.edu/bitstreams/00c362cb-47de-4d02-ae06-3814c038c1ea/download
+  fr079.clf: https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/fr079.clf
+  fr079-complete.log.gz: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/fr079/fr079-complete.log.gz
+Errors: MIT archive: <urlopen error [Errno -3] Temporary failure in name resolution>; third-party CARMEN mirror: <urlopen error [Errno -3] Temporary failure in name resolution>; original Freiburg server: <urlopen error [Errno -3] Temporary failure in name resolution>
+DATA_PREFLIGHT_FAILED: mit_csail, intel_lab, freiburg_079. No solver runs started. Valid downloads remain cached.

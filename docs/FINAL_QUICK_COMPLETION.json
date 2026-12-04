@@ -1,0 +1,28 @@
+{
+  "status": "quick_diagnostic_not_paper",
+  "real_datasets": [
+    "intel_lab",
+    "freiburg_079",
+    "aces3_austin"
+  ],
+  "eligible_cases": 14,
+  "skipped_cases": 0,
+  "primary_runs": 70,
+  "ablation_runs": 42,
+  "sensitivity_runs": 63,
+  "conic_runs": 0,
+  "exact_checks": 49,
+  "failure_scenario_rows": 350,
+  "localization_episodes": 5,
+  "localization_steps": 55,
+  "numeric_certificates": true,
+  "cross_study_cases": 14,
+  "conic_status": "not_requested",
+  "limitations": [
+    "Real data: local linearized scan geometry, not physical trajectory ground truth.",
+    "Webots: known-map replay; modeled dropout after selection.",
+    "Correlated scans; synthetic independent seeds only for inferential intervals.",
+    "Time limits are nominal and memory policies differ.",
+    "Optional SCIP model is independently formulated, not a paper-specific reproduction."
+  ]
+}

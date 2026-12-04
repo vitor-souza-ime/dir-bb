@@ -1,0 +1,26 @@
+#VRML_SIM R2025a utf8
+WorldInfo { basicTimeStep 32 coordinateSystem "ENU" }
+Viewpoint { orientation 1 0 0 0 position 0 0 24 }
+Background { skyColor [ 0.75 0.8 0.86 ] }
+DirectionalLight { direction 0.3 0.4 -1 intensity 1 }
+Solid { translation 0.00000000 0.00000000 -0.05000000 rotation 0 0 1 0.00000000
+ children [ Shape { appearance PBRAppearance { baseColor 0.28 0.32 0.35 roughness 1 metalness 0 } geometry Box { size 20.00000000 16.00000000 0.10000000 } } ] }
+Solid { translation 0.00000000 -2.50000000 0.65000000 rotation 0 0 1 0.00000000
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 16.02000000 0.02000000 1.30000000 } } ] }
+Solid { translation 8.00000000 0.00000000 0.65000000 rotation 0 0 1 1.57079633
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 5.02000000 0.02000000 1.30000000 } } ] }
+Solid { translation 0.00000000 2.50000000 0.65000000 rotation 0 0 1 3.14159265
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 16.02000000 0.02000000 1.30000000 } } ] }
+Solid { translation -8.00000000 0.00000000 0.65000000 rotation 0 0 1 -1.57079633
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 5.02000000 0.02000000 1.30000000 } } ] }
+Solid { translation -4.00000000 2.10000000 0.65000000 rotation 0 0 1 -1.57079633
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 0.82000000 0.02000000 1.30000000 } } ] }
+Solid { translation 3.00000000 -2.10000000 0.65000000 rotation 0 0 1 1.57079633
+ children [ Shape { appearance PBRAppearance { baseColor 0.60 0.65 0.71 roughness 1 metalness 0 } geometry Box { size 0.82000000 0.02000000 1.30000000 } } ] }
+DEF CARRIER Robot { translation 0.0 0.0 .5 rotation 0 0 1 0.2321038380751557
+ name "DIRBB kinematic LiDAR carrier" supervisor TRUE controller "collect" controllerArgs [ "corridor" ]
+ children [
+  Pose { translation 0 0 -.32 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.4 0.8 roughness 1 } geometry Box { size .42 .32 .18 } } ] }
+  Lidar { name "lidar" horizontalResolution 360 fieldOfView 6.28318 verticalFieldOfView 0.04 numberOfLayers 1 minRange 0.08 maxRange 15 projection "cylindrical" }
+ ]
+}

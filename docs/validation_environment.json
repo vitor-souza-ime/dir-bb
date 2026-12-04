@@ -1,0 +1,33 @@
+{
+  "scientific_version": "0",
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "solver_sha256": "fa2d12f62648c3454a72fab2b3802b26bcfcd69d396613a3734562980863d692",
+  "original_solver_sha256": "fa2d12f62648c3454a72fab2b3802b26bcfcd69d396613a3734562980863d692",
+  "recorded_input_sha256": {
+    "synthetic_corridor.json": "01b611a818ae7476f3f4a91a3c5daac29fc044693443b6a4ab38b6097d86f40d",
+    "synthetic_room.json": "0488dd745d69f9ea902613e0f9cbac0bf062e66e106ff0b0c29e832578791a20",
+    "synthetic_warehouse.json": "54642fab70bcb4c4aa9f0dfbd8544ffde34995db998d99be0b68b65e73431f89",
+    "webots_corridor.json": "5c83b5fa0de1b7a68dc997e9965d303788f725528cb6ca123750930433f7cf4b",
+    "webots_room.json": "a07bc17aea99d1a99eead06531e7437de3cb8b19dbc9b49b2d3ff85f2a850372",
+    "webots_warehouse.json": "c2f70ca0833708d7926a27d1b466da28f512ec8168a37d4b49c5bab2924affb5"
+  },
+  "tests_passed": 25,
+  "official_raw_logs_downloaded": false,
+  "real_data_benchmark_executed": false,
+  "windows_launcher_executed": false,
+  "github_ci_executed": false,
+  "loopback_http_test_passed": true,
+  "fixture_only_integration_cases": 24,
+  "fixture_only_integration_runs": 96,
+  "external_source_attempts": 7,
+  "external_preflight_exit_code": 2,
+  "external_download_blocker": "DNS resolution failure"
+}

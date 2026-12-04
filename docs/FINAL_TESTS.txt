@@ -1,0 +1,59 @@
+test_actual_http_transport_on_loopback (test_download_resilience.DownloadTests.test_actual_http_transport_on_loopback) ... Trying mit_csail: HTTP test: http://127.0.0.1:37273/missing
+Source failed: HTTP Error 404: Not Found
+Trying mit_csail: HTTP test: http://127.0.0.1:37273/valid
+ok
+test_all_unavailable_preserves_no_partial_file (test_download_resilience.DownloadTests.test_all_unavailable_preserves_no_partial_file) ... Trying mit_csail: MIT archive: https://dspace.mit.edu/bitstreams/16bd6d2c-f8b9-419c-9274-2eb254b6ca1e/download
+Source failed: <urlopen error connection refused>
+Trying mit_csail: original Freiburg server: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/csail/csail-oldcarmen.log.gz
+Source failed: <urlopen error connection refused>
+ok
+test_checksum_failure_and_truncated_gzip (test_download_resilience.DownloadTests.test_checksum_failure_and_truncated_gzip) ... Trying freiburg_079: invalid: https://example.invalid/md5
+Source failed: published MD5 checksum mismatch
+Trying freiburg_079: invalid: https://example.invalid/truncated
+Source failed: Compressed file ended before the end-of-stream marker was reached
+Trying freiburg_079: valid: https://example.invalid/good
+ok
+test_plain_carmen_mirror (test_download_resilience.DownloadTests.test_plain_carmen_mirror) ... Trying intel_lab: plain fixture: https://example.invalid/intel.clf
+ok
+test_refused_connection_and_invalid_payload_fall_through (test_download_resilience.DownloadTests.test_refused_connection_and_invalid_payload_fall_through) ... Trying mit_csail: unavailable: https://example.invalid/refused
+Source failed: <urlopen error [Errno 10061] refused>
+Trying mit_csail: invalid: https://example.invalid/html
+Source failed: /tmp/tmp5g0lfsyz/cache/html.gz.part: no usable raw front scans
+Trying mit_csail: verified fixture: https://example.invalid/valid
+ok
+test_ablations_exact_and_caps (test_final_protocol.FinalProtocolTests.test_ablations_exact_and_caps) ... ok
+test_blob_checksum (test_final_protocol.FinalProtocolTests.test_blob_checksum) ... ok
+test_checkpoint_resume (test_final_protocol.FinalProtocolTests.test_checkpoint_resume) ... test 0 fixture [('DIR-BB', 'certified_tolerance'), ('Robust Greedy', 'heuristic')]
+ok
+test_conic_witness (test_final_protocol.FinalProtocolTests.test_conic_witness) ... ok
+test_frozen_core (test_final_protocol.FinalProtocolTests.test_frozen_core) ... ok
+test_nominal (test_final_protocol.FinalProtocolTests.test_nominal) ... ok
+test_real_archive (test_final_protocol.FinalProtocolTests.test_real_archive) ... ok
+test_scip_small (test_final_protocol.FinalProtocolTests.test_scip_small) ... skipped 'optional SCIP not installed'
+test_capture_contract (test_integration.IntegrationTests.test_capture_contract) ... ok
+test_exact_real_matrices (test_integration.IntegrationTests.test_exact_real_matrices) ... ok
+test_jacobian (test_integration.IntegrationTests.test_jacobian) ... ok
+test_no_truth_leakage (test_integration.IntegrationTests.test_no_truth_leakage) ... ok
+test_registration (test_integration.IntegrationTests.test_registration) ... ok
+test_se2 (test_integration.IntegrationTests.test_se2) ... ok
+test_world_generation (test_integration.IntegrationTests.test_world_generation) ... ok
+test_download_cache_and_sampling (test_real_data.RealDataTests.test_download_cache_and_sampling) ... Trying intel_lab: original Freiburg server: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/intel-lab/intel.log.gz
+ok
+test_end_to_end_fixture (test_real_data.RealDataTests.test_end_to_end_fixture) ... TEST_FIXTURE_NOT_REAL:6:12:3 [(np.str_('Robust Greedy'), None, 'heuristic'), (np.str_('DIR-BB'), 0.0, 'certified_tolerance'), (np.str_('MILP-OA-LP'), 0.0, 'certified_tolerance'), (np.str_('MILP-OA'), 0.0, 'certified_tolerance')]
+ok
+test_formats (test_real_data.RealDataTests.test_formats) ... ok
+test_geometry_and_exact (test_real_data.RealDataTests.test_geometry_and_exact) ... ok
+test_invalid_log (test_real_data.RealDataTests.test_invalid_log) ... ok
+test_exhaustive (test_v3.V3Tests.test_exhaustive) ... ok
+test_joint_bound (test_v3.V3Tests.test_joint_bound) ... ok
+test_outer_approx (test_v3.V3Tests.test_outer_approx) ... ok
+test_warm_start (test_v3.V3Tests.test_warm_start) ... ok
+test_zero_blocks_ties (test_v3.V3Tests.test_zero_blocks_ties) ... ok
+test_carmen_parser (test_v4.TestsV4.test_carmen_parser) ... ok
+test_certificates (test_v4.TestsV4.test_certificates) ... ok
+test_timeout_and_memory (test_v4.TestsV4.test_timeout_and_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.089s
+
+OK (skipped=1)
