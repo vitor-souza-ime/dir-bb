@@ -1,57 +1,198 @@
 # DIR-BB
 
-Directional Branch-and-Bound for certified robust LiDAR feature selection in mobile robot localization. Scientific version **0**. Research software; no published paper or DOI is claimed.
+**A Joint Directional Bounding Algorithm for Certified Robust LiDAR Feature Selection in Mobile Robot Localization**
 
-DIR-BB minimizes the worst directional variance of a fixed linearized planar localization problem under modeled single-sector observation loss and a cardinality budget. The frozen solver combines directional bounds, LP-dual joint affine minorants and bounded best-first branch-and-bound. It returns a feasible upper bound, numerical lower bound and residual gap, including interrupted runs. It is not a replacement for ICP or full SLAM.
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![Version](https://img.shields.io/badge/Scientific%20version-0-147d73)
+![Webots](https://img.shields.io/badge/Simulation-Webots-597a9b)
+![Research](https://img.shields.io/badge/Research-Manuscript-lightgrey)
 
-## Final paper benchmark — Windows / VS Code
+DIR-BB (Directional Branch-and-Bound) is a specialized combinatorial optimizer for selecting a fixed number of LiDAR observation blocks while minimizing worst-case directional pose variance under modeled single-sector measurement loss. It returns a feasible selection, a numerical lower bound and an optimality gap, including when interrupted by computational resource limits.
 
-Extract the full archive, open `dir-bb` in VS Code, and use its PowerShell terminal. Python 3.11 (64-bit) is recommended. No Webots session, GPU or paid API is required.
+This repository accompanies the manuscript prepared for *Robotics and Autonomous Systems*. No publication, acceptance or DOI is claimed. The proposed scientific version is **0**; historical filenames are retained for reproducibility.
+
+## Research contribution
+
+DIR-BB exploits the structure of the robust inverse-information objective rather than relying exclusively on generic mixed-integer optimization. Its central contribution is the specialized integration of:
+
+- Affine directional minorants for robust minimax observation selection.
+- Reusable joint lower bounds computed from root LP dual weights.
+- Cardinality-aware node evaluation through top-coefficient selection.
+- Staged affine, union and local directional bounds within a prefix-batch branch-and-bound search.
+- Numerical optimality certification under time and frontier limits.
+
+### Mathematical model
+
+For block $i$, let $A_i=H_i^\top W_iH_i\succeq0$ denote its information matrix, $g_i$ its sector label and $I_0\succ0$ the prior information. For failure scenario $f$,
+
+$$
+I_f(z)=I_0+\sum_{i:g_i\ne f}z_i A_i.
+$$
+
+With fixed task directions $j_t$, the objective is
+
+$$
+\min_{z\in\{0,1\}^n,\;\mathbf1^\top z=k}
+F(z),\qquad F(z)=\max_{f,t}j_t^\top I_f(z)^{-1}j_t.
+$$
+
+The variational inequality
+
+$$
+j^\top M^{-1}j\ge 2j^\top v-v^\top Mv
+$$
+
+for positive definite $M$ yields affine supporting bounds $F(z)\ge c_\ell-d_\ell^\top z$. For nonnegative weights $w_\ell$ summing to one, define $\bar c=\sum_\ell w_\ell c_\ell$ and $\bar d=\sum_\ell w_\ell d_\ell$.
+
+At a node with included blocks $P$, available blocks $R$ and residual cardinality $q=k-|P|$, the reusable joint lower bound is
+
+$$
+L_w(P,R)=\bar c-\sum_{i\in P}\bar d_i
+-\operatorname{Top}_q(\bar d_R).
+$$
+
+Here $\operatorname{Top}_q$ sums the $q$ largest remaining coefficients. The finite-cut root epigraph LP supplies dual weights; their reuse permits inexpensive evaluation of valid lower bounds without solving a new LP at each node. Additional local bounds strengthen the enclosure. Given positive feasible upper bound $U$ and global lower bound $L$, the numerical gap is $100(U-L)/U$ percent.
+
+The variational inequality, LP duality and branch-and-bound are established techniques. The manuscript develops the specialized integration, admissibility, relation to the finite-cut relaxation and certificate retention under interruption. It does not claim that dual aggregation itself is new.
+
+## Algorithm overview
+
+```mermaid
+flowchart TD
+    subgraph PRE["01 · Preparation"]
+        A["Initialize feasible selection"] --> B["Root LP and affine supports<br/>Dual weights and reusable joint bounds"]
+    end
+    subgraph SEARCH["02 · Prefix-batch search"]
+        B --> C["Priority frontier<br/>Minimum-bound batch"]
+        C -->|"Continue"| D["Process prefix batch"]
+        D -->|"Complete"| E["Evaluate leaves<br/>Update selection and U"]
+        D -->|"Incomplete"| F["Staged node bounds<br/>Affine, union, directional"]
+        F -->|"Prune"| G["Retain discarded bound"]
+        F -->|"Expand"| H["Queue children with inherited bounds"]
+        E --> C
+        G --> C
+        H --> C
+    end
+    C -->|"Frontier empty or resource limit"| I["Return selection, U, global L and status"]
+    classDef math fill:#e6f3f0,stroke:#34867b,color:#174f49;
+    classDef process fill:#e8eff8,stroke:#7895b3,color:#172f46;
+    class B,F math;
+    class A,C,D,E,G,H,I process;
+```
+
+See the [mathematical method](docs/MATHEMATICAL_METHOD.md) and [final protocol](docs/FINAL_PROTOCOL.md).
+
+## Experimental design
+
+| Source | Sampled geometries | Cases |
+|---|---:|---:|
+| Intel Research Lab | 12 scans | 96 |
+| Freiburg Building 079 | 12 scans | 96 |
+| ACES3 Austin | 12 scans | 96 |
+| Webots corridor | 6 frames | 48 |
+| Webots warehouse | 6 frames | 48 |
+| Webots room | 6 frames | 48 |
+| Independent synthetic geometries | 12 seeds | 96 |
+| **Total** | **66** | **528** |
+
+Each geometry is crossed with 24, 32, 48 and 64 nominal bins and selection budgets of six and eight blocks. Actual eligible block counts can be smaller. The study includes 2,640 primary runs, 504 ablation runs, 168 resource-sensitivity runs, 63 supplementary conic-comparison runs, 49 exhaustive consistency checks and 180 known-map localization episodes. No primary cases were excluded.
+
+![Webots environments and recorded trajectories](docs/DIRBB_simulation_environments.png)
+
+*Top-view reconstruction from original Webots geometry and recorded trajectories; not a simulator screenshot.*
+
+## Experimental results
+
+### Primary optimization comparison
+
+All five methods are evaluated on the same 528 fixed cases. Certifying methods receive a nominal three-second wall-clock budget. DIR-BB uses a 200,000 pending-node frontier cap; the heuristics have no certification requirement.
+
+| Method | Mean time (ms) | Mean gap (%) | Numerically certified |
+|---|---:|---:|---:|
+| Nominal Greedy | 33.29 | — | — |
+| Robust Greedy | 46.48 | — | — |
+| MILP-OA | 1,806.75 | 2.392 | 330/528 |
+| MILP-OA-LP | 1,714.17 | 1.098 | 348/528 |
+| DIR-BB | 927.51 | 1.972 | 395/528 |
+
+DIR-BB certifies 74.81% of all cases. Ratios of mean elapsed times against MILP-OA and MILP-OA-LP are 1.95× and 1.85×. On jointly certified subsets, median paired speed ratios are 3.64× (322 cases) and 3.04× (329 cases), respectively. These conditional ratios must not be generalized to all instances. The strengthened MILP achieves the smallest pooled mean gap; DIR-BB is not universally superior.
+
+### Real LiDAR results
+
+| Recording | MILP-OA certified | MILP-OA-LP certified | DIR-BB certified |
+|---|---:|---:|---:|
+| Intel Research Lab | 62/96 | 68/96 | 73/96 |
+| Freiburg 079 | 58/96 | 61/96 | 74/96 |
+| ACES3 Austin | 65/96 | 68/96 | 80/96 |
+| Total | 185/288 | 197/288 | 227/288 |
+
+DIR-BB achieves more certifications and lower mean elapsed time in every recording than both tested MILP implementations. These are optimization experiments on real scan geometry, not physical-robot trajectory accuracy experiments.
+
+### Independent conic comparison
+
+The supplement uses an equivalent mixed-integer conic formulation implemented with PySCIPOpt/SCIP, on 21 prespecified instances (63 runs), with a nominal three-second budget.
+
+| Method | Mean time (ms) | Mean gap (%) | Certified |
+|---|---:|---:|---:|
+| MISOCP-SCIP | 2,786.91 | 52.328 | 0/21 |
+| MILP-OA-LP | 2,117.75 | 2.559 | 8/21 |
+| DIR-BB | 1,197.82 | 3.868 | 13/21 |
+
+The comparison supports specialization against the tested formulation and settings, not general dominance over SCIP or other tuned conic solvers.
+
+### Controlled ablation
+
+| Configuration | Mean gap (%) |
+|---|---:|
+| Full instrumented DIR-BB | 4.963 |
+| No root LP | 17.172 |
+| No local directional family | 6.285 |
+| No local joint | 5.081 |
+| No incumbent cuts | 5.051 |
+| No union bound | 4.889 |
+
+On 84 ablation instances, removing root LP aggregation substantially increases the mean gap. The full configuration reduces this gap by 71.10% relative to the no-root-LP configuration. Not all components improve every outcome: removing the union bound slightly improves the observed mean gap. These are controlled component removals, not comparisons against historical versions as independent algorithms.
+
+### Resource sensitivity and downstream localization
+
+Increasing the frontier cap from 50,000 to 500,000 reduces the mean gap from 6.774% to 4.372% on 14 difficult cases, with increased elapsed time. At ten seconds the strengthened MILP certifies 11/14 cases, compared with 7/14 for DIR-BB.
+
+In known-map simulation, DIR-BB improves mean ATE relative to nominal exact selection (approximately 1.57 cm versus 2.15 cm), but full-scan ICP attains approximately 0.82 cm and is faster. Robust Greedy provides similar localization accuracy at lower cost. The intended application is budgeted selection with a numerical certificate, not a general replacement for ICP or SLAM.
+
+## Reproduction
+
+### Windows / VS Code
+
+Python 3.11 (64-bit) is recommended.
 
 ```powershell
+git clone https://github.com/vitor-souza-ime/dir-bb.git
+cd dir-bb
 .\RUN_FINAL.cmd --download-only
 ```
 
-This checks the two previously audited real-scan archives and obtains ACES3 Austin. The program validates the logs, samples and eligibility before starting any solver. Continue only after `ALL_REQUESTED_DATASETS_READY`:
+After preflight prints **ALL_REQUESTED_DATASETS_READY**, run:
 
 ```powershell
 .\RUN_FINAL.cmd --offline
 ```
 
-The default paper profile reruns all primary comparisons on identical matrices, then the ablations, time/frontier sensitivity, exhaustive checks, modeled dropout and known-map localization. The program saves a checkpoint after each complete paired case. If interrupted, repeat the same command; completed checkpoints are audited and reused. Do not run multiple copies into the same output directory. Successful completion prints `FINAL_BENCHMARK_OK` and creates `validation_dirbb_final_*.zip` in the repository root. It contains matrices, individual results, summaries, plots (PNG 300 dpi and SVG), localization logs and metadata. Keep this archive for the paper. The `--quick` profile is a diagnostic only, not paper evidence. `--out PATH` starts a separate study if changing the protocol.
+No active Webots session, GPU or paid API is needed. The launcher installs pinned dependencies as needed. Completed paired cases are checkpointed; repeat the identical command to resume after interruption. Do not launch competing runs into the same output directory. Use --out PATH for a separate protocol; --quick is diagnostic, not paper evidence.
 
-The earlier real-data and simulation result archives are included privately, so Intel Research Lab and Freiburg 079 can be rerun using exactly their already extracted scans. The pipeline independently reconstructs and checks all archived matrices. It does not claim to have re-downloaded the original files. To reprocess raw logs instead, use `--raw-all --cache PATH` in both commands. Without private archives, the downloader obtains the required raw files. The default three dataset names are `intel_lab`, `freiburg_079`, `aces3_austin`.
+Successful completion prints FINAL_BENCHMARK_OK and creates a fresh validation_dirbb_final_*.zip. The default profile can reuse archived Intel and Freiburg scans and obtains ACES3. The pipeline reconstructs and checks archived matrices; it does not claim archived raw logs were downloaded again. To reprocess raw logs, use --raw-all --cache PATH in both commands.
 
-### ACES3 download fallback
+### Independent conic supplement
 
-The first source is the public GitHub mirror (CARMEN FLASER data), whose Git blob SHA-1 is checked. If it fails, the pipeline tries the Bonn SPM-ICP original log and Freiburg raw log. If all sources fail, manually save one of the following files in `data/real/` and repeat preflight:
-
-- `aces.clf.txt`: https://raw.githubusercontent.com/atiwari1704/AGV-TASK/main/TASK_5/aces.clf.txt
-- `aces.clf`: https://www.ais.uni-bonn.de/~holz/spmicp/files/aces.clf
-- `aces_publicb.log.gz`: https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/aces/aces_publicb.log.gz
-
-The paper profile rejects source logs with fewer than 1,000 usable scans, to prevent short diagnostic excerpts from becoming paper data. A valid file can still have ineligible angular partitions; every excluded problem is recorded. No synthetic replacement of missing real datasets is allowed. A mirror checksum establishes file identity, not original publisher provenance or a redistribution license.
-
-### Optional independent conic solver
-
-The independent formulation requires PySCIPOpt/SCIP (not installed in the delivery test environment). After the main benchmark completes, optionally run:
+After the main benchmark:
 
 ```powershell
 .\INSTALL_CONIC.cmd
 .\RUN_CONIC.cmd
 ```
 
-The second command uses the selected matrices of the completed main study and runs only the independent comparison, with fresh paired DIR-BB and MILP-OA-LP runs. It creates `validation_dirbb_conic_*.zip`; it does not repeat the entire primary study. The alternative `RUN_FINAL.cmd --offline --conic` includes this comparison in the main run, but use it only after SCIP installation and the optional small exact check pass. SCIP's numerical certificates are not interval-verified; the formulation is independent but not a reproduction of a named published solver paper.
+The supplement uses selected fixed matrices from the completed main study and generates validation_dirbb_conic_*.zip without repeating the full primary study. The reported supplement used PySCIPOpt 6.3.0. Alternatively use RUN_FINAL.cmd --offline --conic after installing SCIP.
 
-## Protocol and outputs
-
-See [Final protocol](docs/FINAL_PROTOCOL.md) for sampling, baselines, ablations, resource caps, statistical treatment and limitations; [Mathematical method](docs/MATHEMATICAL_METHOD.md) for the frozen mathematical model; and [Delivery validation](docs/FINAL_VALIDATION.md) for exactly what was tested locally.
-
-![Recorded Webots environments and trajectories](docs/DIRBB_simulation_environments.png)
-
-This is a top-down reconstruction from simulation geometry and recorded trajectories, not a Webots screenshot. All older mode names are internal implementation history; only DIR-BB version 0 is proposed in the paper. Older comparison scripts remain available for historical reproducibility, but their results must not be presented as independent published baselines.
-
-## Linux / macOS
+### Linux / macOS
 
 ```bash
 python3.11 -m venv .venv
@@ -62,12 +203,62 @@ python final_benchmark.py --download-only
 python final_benchmark.py --offline
 ```
 
-The new launcher avoids reinstalling pinned dependencies when they already match. `RUN_TESTS.cmd` runs all automated tests separately. The GitHub Actions workflow checks Windows and Ubuntu, with Python 3.11/3.13. It has not been run on GitHub in this delivery.
+The reported experiments used Windows 10, Python 3.11.0, NumPy 2.3.5 and SciPy 1.17.0. Common BLAS thread settings were one. Processor model and RAM were not recorded in the experiment manifest. Cross-platform commands are provided for reproduction, not a claim of identical timing.
 
-## Public release
+## Dataset provenance
 
-Do not upload `private_reference/`, `data/real/`, local results, or result ZIPs before verifying the data rights. Those paths are ignored by Git. The private reference archives contain researcher-generated results derived from third-party logs and are for local reproducibility. The repository itself does not include complete raw third-party logs. Confirm simulation data publication permission as well. `CITATION.cff` is provisional; insert the actual author name and ORCID. The rights holder must choose and add a software license. No affiliation, author consent, publication status or DOI is invented.
+| Real CARMEN FLASER log | Credited collector | Usable front scans |
+|---|---|---:|
+| Intel Research Lab | Dirk Hähnel | 13,631 |
+| Freiburg 079 | Cyrill Stachniss | 4,934 |
+| ACES3 Austin | Patrick Beeson | 7,374 |
+
+See the [StachnissLab dataset catalogue](https://www.ipb.uni-bonn.de/datasets/) and [real-data protocol](docs/REAL_DATA_PROTOCOL.md). The reported experiment used third-party mirrors; source URLs, SHA-256 values, scan indices and the ACES3 Git blob identifier are in the provenance manifest. These establish file identity, not publisher-signed provenance or redistribution permission.
+
+The acquisition module tries alternative sources. If all ACES3 sources fail, manually place a supported file in data/real/:
+
+- [aces.clf.txt (GitHub mirror)](https://raw.githubusercontent.com/atiwari1704/AGV-TASK/main/TASK_5/aces.clf.txt)
+- [aces.clf (Bonn SPM-ICP)](https://www.ais.uni-bonn.de/~holz/spmicp/files/aces.clf)
+- [aces_publicb.log.gz (Freiburg)](https://www2.informatik.uni-freiburg.de/~stachnis/datasets/datasets/aces/aces_publicb.log.gz)
+
+The paper profile rejects logs with fewer than 1,000 usable scans. Missing real data are never replaced with synthetic observations.
+
+## Experimental artifacts
+
+- [Final benchmark results](validation_dirbb_final_20261203_174558_921793.zip)
+- [Independent conic comparison results](validation_dirbb_conic_20261203_175054_942077.zip)
+
+The completed archives contain fixed optimization inputs, selected subsets, numerical bounds, run-level CSVs, aggregated tables, figures in PNG/SVG, configuration and provenance manifests, and audit records. The main archive also contains ablation, sensitivity, modeled loss and localization results. The manuscript figures and tables are derived from these results.
+
+### Repository map
+
+| Path | Purpose |
+|---|---|
+| [search_v4.py](search_v4.py) | Frozen DIR-BB solver (scientific version 0) |
+| [ablation.py](ablation.py) | Controlled component ablations |
+| [outer_approx.py](outer_approx.py), [strengthened_oa.py](strengthened_oa.py) | MILP baselines |
+| [independent_conic.py](independent_conic.py) | Independent conic formulation |
+| [final_benchmark.py](final_benchmark.py) | Main paper benchmark |
+| [conic_supplement.py](conic_supplement.py) | Independent solver comparison |
+| [real_data.py](real_data.py) | Dataset acquisition and validation |
+| [final_report.py](final_report.py), [audit_results.py](audit_results.py) | Reports and consistency checks |
+| [tests/](tests/) | Automated tests |
+| [worlds/](worlds/), [controllers/](controllers/) | Webots environments |
+| [docs/](docs/) | Mathematical and experimental documentation |
+
+Run RUN_TESTS.cmd on Windows or python -m unittest discover -s tests -v in an activated environment. See [delivery validation](docs/FINAL_VALIDATION.md) for the scope of earlier diagnostics. The final study reports 49 exhaustive checks and objective/bound consistency checks; these are not interval-arithmetic verification.
 
 ## Limitations
 
-Real-scan optimization evaluates local linearized information, not a physical-robot trajectory. No real ATE/RPE is claimed. Webots localization is known-map replay with modeled post-selection observation loss. Real scans within a log are correlated, and the three simulated scenes are three recorded base trajectories. Numeric gap certificates depend on floating-point calculations. Budgets are nominal, and memory policies differ. The proposed method may not outperform all comparators; report unfavorable and unresolved cases as well. No claim of mathematical novelty over the entire literature or guaranteed Q1 acceptance is made.
+- Numerical certificates depend on the fixed linearized model and floating-point tolerances.
+- Time and frontier caps are distinct; early resource termination is not certification.
+- Memory policies differ across solvers; matched resident-memory limits were not established.
+- Real scans are drawn from three correlated indoor recordings, and simulated frames from three recorded base trajectories.
+- Sector loss models grouped observation unavailability, not arbitrary physical sensor failure.
+- The conic comparison contains only 21 cases. No universal solver dominance or physical-robot accuracy improvement is claimed.
+
+## Citation and licensing
+
+If using this research software, refer to the [project repository](https://github.com/vitor-souza-ime/dir-bb) and the manuscript title above. [CITATION.cff](CITATION.cff) contains provisional citation metadata; final author metadata and any DOI should be confirmed before claiming a formal citation.
+
+The software license has not yet been established by the rights holder. Third-party datasets retain their original rights. The presence of reference archives or raw data in the public repository does not establish permission to redistribute them. Verify permissions before further distribution.
