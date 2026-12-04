@@ -1,0 +1,62 @@
+study,group,method,runs,mean_ms,mean_gap_pct,certified
+primary,all,DIR-BB,528,927.514304,1.97182529,395
+primary,all,MILP-OA,528,1806.75396,2.39152325,330
+primary,all,MILP-OA-LP,528,1714.1681,1.09809379,348
+primary,all,Nominal Greedy,528,33.2896595,,0
+primary,all,Robust Greedy,528,46.4768837,,0
+primary,aces3_austin,DIR-BB,96,839.876494,1.1105743,80
+primary,aces3_austin,MILP-OA,96,1760.67528,1.50139341,65
+primary,aces3_austin,MILP-OA-LP,96,1695.90807,1.04739845,68
+primary,aces3_austin,Nominal Greedy,96,27.9799906,,0
+primary,aces3_austin,Robust Greedy,96,39.2364948,,0
+primary,corridor,DIR-BB,48,1363.12414,2.69374258,26
+primary,corridor,MILP-OA,48,2169.99644,3.2198653,24
+primary,corridor,MILP-OA-LP,48,1981.86058,1.11662364,27
+primary,corridor,Nominal Greedy,48,39.7076104,,0
+primary,corridor,Robust Greedy,48,60.2351354,,0
+primary,freiburg_079,DIR-BB,96,866.846342,2.37807835,74
+primary,freiburg_079,MILP-OA,96,1835.58869,2.54132236,58
+primary,freiburg_079,MILP-OA-LP,96,1791.84756,1.26123807,61
+primary,freiburg_079,Nominal Greedy,96,30.0813948,,0
+primary,freiburg_079,Robust Greedy,96,42.6452292,,0
+primary,intel_lab,DIR-BB,96,865.341792,1.89898579,73
+primary,intel_lab,MILP-OA,96,1689.66808,2.16224043,62
+primary,intel_lab,MILP-OA-LP,96,1545.0487,1.01032796,68
+primary,intel_lab,Nominal Greedy,96,35.5502042,,0
+primary,intel_lab,Robust Greedy,96,43.3384625,,0
+primary,random_geometry,DIR-BB,96,546.35814,0.472491138,89
+primary,random_geometry,MILP-OA,96,1215.20611,0.879974339,83
+primary,random_geometry,MILP-OA-LP,96,1109.77098,0.38194951,85
+primary,random_geometry,Nominal Greedy,96,30.1265406,,0
+primary,random_geometry,Robust Greedy,96,39.3512698,,0
+primary,room,DIR-BB,48,1274.80741,3.56863599,27
+primary,room,MILP-OA,48,2293.85198,3.87000006,19
+primary,room,MILP-OA-LP,48,2270.33846,1.4700686,20
+primary,room,Nominal Greedy,48,37.4677833,,0
+primary,room,Robust Greedy,48,55.9560209,,0
+primary,warehouse,DIR-BB,48,1327.88026,3.70744048,26
+primary,warehouse,MILP-OA,48,2408.16885,5.04702933,19
+primary,warehouse,MILP-OA-LP,48,2318.49941,2.09051148,19
+primary,warehouse,Nominal Greedy,48,41.5346,,0
+primary,warehouse,Robust Greedy,48,65.9116521,,0
+ablation,all,Full (instrumented),84,1746.62503,4.96286424,31
+ablation,all,No incumbent cuts,84,1660.60005,5.05055751,32
+ablation,all,No local directional family,84,1363.33846,6.28445563,24
+ablation,all,No local joint,84,1726.3662,5.08056934,30
+ablation,all,No root LP,84,1146.65674,17.1723156,29
+ablation,all,No union bound,84,1728.20597,4.8889921,33
+sensitivity,frontier_200000,DIR-BB,14,1419.08643,5.36922103,5
+sensitivity,frontier_50000,DIR-BB,14,495.040171,6.77400006,5
+sensitivity,frontier_500000,DIR-BB,14,2112.34242,4.37145695,5
+sensitivity,time_1,DIR-BB,14,842.709,5.81439055,4
+sensitivity,time_1,MILP-OA,14,990.584607,13.0071136,1
+sensitivity,time_1,MILP-OA-LP,14,923.32255,4.9221258,2
+sensitivity,time_10,DIR-BB,14,1544.62214,5.20196812,7
+sensitivity,time_10,MILP-OA,14,6027.94538,1.1080723,10
+sensitivity,time_10,MILP-OA-LP,14,5242.93125,0.554110412,11
+sensitivity,time_3,DIR-BB,14,1367.43193,5.36922806,5
+sensitivity,time_3,MILP-OA,14,2700.95384,5.36369586,4
+sensitivity,time_3,MILP-OA-LP,14,2403.28061,1.76594898,6
+conic,all,DIR-BB,21,1197.81972,3.86803617,13
+conic,all,MILP-OA-LP,21,2117.74546,2.55901155,8
+conic,all,MISOCP-SCIP,21,2786.9129,52.3281941,0
