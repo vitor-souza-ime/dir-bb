@@ -162,6 +162,8 @@ In known-map simulation, DIR-BB improves mean ATE relative to nominal exact sele
 
 ## Reproduction
 
+> **Required first step — download the real datasets.** The public source tree does not bundle the original third-party LiDAR logs or the private archive of extracted real scans. Obtain the three logs locally and verify them before running the paper benchmark. Use `--raw-all` consistently so the workflow processes raw logs rather than relying on private reference archives. The original study's exact filenames, source URLs and SHA-256 checksums are recorded in [dataset_provenance.csv](docs/dataset_provenance.csv).
+
 ### Windows / VS Code
 
 Python 3.11 (64-bit) is recommended.
@@ -169,18 +171,18 @@ Python 3.11 (64-bit) is recommended.
 ```powershell
 git clone https://github.com/vitor-souza-ime/dir-bb.git
 cd dir-bb
-.\RUN_FINAL.cmd --download-only
+.\RUN_FINAL.cmd --download-only --raw-all
 ```
 
 After preflight prints **ALL_REQUESTED_DATASETS_READY**, run:
 
 ```powershell
-.\RUN_FINAL.cmd --offline
+.\RUN_FINAL.cmd --offline --raw-all
 ```
 
 No active Webots session, GPU or paid API is needed. The launcher installs pinned dependencies as needed. Completed paired cases are checkpointed; repeat the identical command to resume after interruption. Do not launch competing runs into the same output directory. Use --out PATH for a separate protocol; --quick is diagnostic, not paper evidence.
 
-Successful completion prints FINAL_BENCHMARK_OK and creates a fresh validation_dirbb_final_*.zip. The default profile can reuse archived Intel and Freiburg scans and obtains ACES3. The pipeline reconstructs and checks archived matrices; it does not claim archived raw logs were downloaded again. To reprocess raw logs, use --raw-all --cache PATH in both commands.
+Successful completion prints FINAL_BENCHMARK_OK and creates a fresh validation_dirbb_final_*.zip. The published workflow acquires all three raw logs. The original study reused previously archived Intel and Freiburg samples and processed ACES3 directly. To reproduce the same inputs, use the exact source files and verify their SHA-256 values against the provenance manifest before running. The code supports alternative download sources, but a different checksum means a different input file and may change the experimental cases. The original reference archives are retained locally by the author, not required for a fresh raw-log run. To choose a different local cache, use `--cache PATH` in both commands.
 
 ### Independent conic supplement
 
@@ -191,7 +193,7 @@ After the main benchmark:
 .\RUN_CONIC.cmd
 ```
 
-The supplement uses selected fixed matrices from the completed main study and generates validation_dirbb_conic_*.zip without repeating the full primary study. The reported supplement used PySCIPOpt 6.3.0. Alternatively use RUN_FINAL.cmd --offline --conic after installing SCIP.
+The supplement uses selected fixed matrices from the completed main study and generates validation_dirbb_conic_*.zip without repeating the full primary study. The reported supplement used PySCIPOpt 6.3.0. Alternatively use RUN_FINAL.cmd --offline --raw-all --conic after installing SCIP.
 
 ### Linux / macOS
 
@@ -200,8 +202,8 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python final_benchmark.py --download-only
-python final_benchmark.py --offline
+python final_benchmark.py --download-only --raw-all
+python final_benchmark.py --offline --raw-all
 ```
 
 The final experiments were conducted on a 64-bit Windows 10 desktop with an Intel Core i5-3570 processor (3.40 GHz), 16 GB of DDR3 RAM and integrated Intel HD Graphics. Optimization was CPU-based, without GPU acceleration. The software environment comprised 64-bit Python 3.11.0, NumPy 2.3.5, SciPy 1.17.0 and PySCIPOpt 6.3.0 for the conic supplement. Common BLAS thread settings were set to one. The hardware specifications were subsequently supplied by the author and are reported in Section 5.5 of the manuscript. Cross-platform commands are provided for reproduction, not a claim of identical timing.
@@ -216,7 +218,13 @@ The final experiments were conducted on a 64-bit Windows 10 desktop with an Inte
 
 See the [StachnissLab dataset catalogue](https://www.ipb.uni-bonn.de/datasets/) and [real-data protocol](docs/REAL_DATA_PROTOCOL.md). The reported experiment used third-party mirrors; source URLs, SHA-256 values, scan indices and the ACES3 Git blob identifier are in the provenance manifest. The third-party LiDAR logs remain subject to the rights and applicable terms of their original rights holders. The repository provides acquisition and processing scripts, source URLs and recorded SHA-256 checksums to support reproducibility. These checksums establish the identity of the files used, not publisher-signed provenance or redistribution permission. Any software license granted for DIR-BB does not extend to third-party logs or other third-party material.
 
-The acquisition module tries alternative sources. If all ACES3 sources fail, manually place a supported file in data/real/:
+The acquisition module tries alternative sources. For exact reproduction of the paper, prefer these three files (subject to the original data terms) and compare the SHA-256 of each downloaded file with the [provenance manifest](docs/dataset_provenance.csv). If the automatic downloader selects a different file, obtain the intended file manually, place it in `data/real/` and move other cached variants outside that folder before preflight:
+
+- [intel.clf (Intel Research Lab)](https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/intel.clf)
+- [fr079.clf (Freiburg 079)](https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/master/DataSet/RawData/fr079.clf)
+- [aces.clf.txt (ACES3 Austin)](https://raw.githubusercontent.com/atiwari1704/AGV-TASK/main/TASK_5/aces.clf.txt)
+
+On Windows, run `Get-FileHash data/real/intel.clf,data/real/fr079.clf,data/real/aces.clf.txt -Algorithm SHA256` to verify the cached files. The three hashes must match the provenance manifest for an exact-input reproduction. The acquisition code additionally provides alternate URLs, including these ACES3 sources:
 
 - [aces.clf.txt (GitHub mirror)](https://raw.githubusercontent.com/atiwari1704/AGV-TASK/main/TASK_5/aces.clf.txt)
 - [aces.clf (Bonn SPM-ICP)](https://www.ais.uni-bonn.de/~holz/spmicp/files/aces.clf)
@@ -226,10 +234,12 @@ The paper profile rejects logs with fewer than 1,000 usable scans. Missing real 
 
 ## Experimental artifacts
 
-- [Final benchmark results](validation_dirbb_final_20261203_174558_921793.zip)
-- [Independent conic comparison results](validation_dirbb_conic_20261203_175054_942077.zip)
+- [Benchmark numerical summary](docs/benchmark_summary.csv) — primary, dataset-level, ablation, sensitivity and conic results, recalculated from the completed run-level archives (rounded to nine significant digits).
+- [Localization numerical summary](docs/localization_summary.csv) — simulated trajectory metrics.
+- [Dataset provenance](docs/dataset_provenance.csv) — exact source filenames, URLs, SHA-256 values and scan counts.
+- [Independent conic comparison results](validation_dirbb_conic_20261203_175054_942077.zip) — numerical outputs and derived information matrices, not raw scans.
 
-The completed archives contain fixed optimization inputs, selected subsets, numerical bounds, run-level CSVs, aggregated tables, figures in PNG/SVG, configuration and provenance manifests, and audit records. The main archive also contains ablation, sensitivity, modeled loss and localization results. The manuscript figures and tables are derived from these results.
+The original full benchmark archive and private real-scan reference archive are retained locally by the author because they contain copies of third-party measurements. They are not distributed in the current source tree. The public summaries and the downloadable-source workflow support inspection and independent reproduction; a new successful run regenerates the complete local archive, including CSVs, plots, selected scans and matrices. Do not commit locally acquired data or full run archives. The manuscript figures and tables derive from the completed original runs.
 
 ### Repository map
 
